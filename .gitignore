@@ -1,0 +1,9 @@
+# Ignore compiler binaries and build artifacts
+*.obj
+*.pdb
+*.ilk
+*.exe
+vc140.pdb
+
+# Ignore local editor workspaces
+.vscode/
