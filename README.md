@@ -19,7 +19,7 @@ A structural Object-Oriented Programming (OOP) application developed in C++ to s
 ---
 
 ##  System File Map
-* `Supermarket.cpp` — Primary application file containing class structures, member configurations, and system logic.
+* `SuperMarket Billing System.cpp` — Primary application file containing class structures, member configurations, and system logic.
 * `.gitignore` — Enterprise shield ensuring build artifacts and compiler binary caches stay out of the deployment history.
 
 ---
