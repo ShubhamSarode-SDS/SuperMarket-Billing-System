@@ -142,7 +142,6 @@ void Supermarket::printBill()
 
 
 int main() {
-    // Replaced system("cls") with a clean text header
     cout << "===============================================\n";
     cout << "       Welcome to City Mart SuperMarket\n";
     cout << "===============================================\n";
@@ -156,6 +155,5 @@ int main() {
     shop.buyItems();
     shop.printBill();
 
-    // Removed getch();
     return 0;
 }
