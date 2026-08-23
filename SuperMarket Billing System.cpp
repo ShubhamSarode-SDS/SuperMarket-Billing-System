@@ -1,7 +1,6 @@
 #include <iostream>
-#include <conio.h>
 #include <iomanip>
-#include <string.h>
+#include <cstring>
 #include <cstdlib>
 
 using namespace std;
@@ -49,15 +48,15 @@ void Supermarket::addItems()
 
     for (i = 0; i < count; i++)
     {
-	bought[i] = 0;
-	for (j = 0; j < 20; j++) {
-	    products[i][j] = itemNames[i][j];
-	}
-	prices[i] = itemPrices[i];
-	for (j = 0; j < 10; j++) {
-	    units[i][j] = itemUnits[i][j];
-	}
-	stock[i] = itemStock[i];
+        bought[i] = 0;
+        for (j = 0; j < 20; j++) {
+            products[i][j] = itemNames[i][j];
+        }
+        prices[i] = itemPrices[i];
+        for (j = 0; j < 10; j++) {
+            units[i][j] = itemUnits[i][j];
+        }
+        stock[i] = itemStock[i];
     }
 }
 
@@ -65,15 +64,15 @@ void Supermarket::addItems()
 void Supermarket::showItems()
 {
     cout << "\n-----------------------------------------------------\n";
-    cout << "| No | Product     | Unit   | Price  | Stock       |\n";
+    cout << "| No | Product     | Unit   | Price  | Stock        |\n";
     cout << "-----------------------------------------------------\n";
 
     for (i = 0; i < count; i++) {
-	cout << "| " << setw(2) << i + 1
-	     << " | " << setw(11) << products[i]
-	     << " | " << setw(6) << units[i]
-	     << " | " << setw(6) << prices[i]
-	     << " | " << setw(10) << stock[i] << " |\n";
+        cout << "| " << setw(2) << i + 1
+             << " | " << setw(11) << products[i]
+             << " | " << setw(6) << units[i]
+             << " | " << setw(6) << prices[i]
+             << " | " << setw(10) << stock[i] << " |\n";
     }
     cout << "-----------------------------------------------------\n";
 }
@@ -85,32 +84,32 @@ void Supermarket::buyItems()
 
     cout << "Enter items to buy (enter -1 to end):\n";
     while (1) {
-	cout << "Select item by number: ";
-	cin >> choice;
+        cout << "Select item by number: ";
+        cin >> choice;
 
        if (choice == -1)
        {
-	 break;
+         break;
        }
-	choice--;
-	if (choice >= 0 && choice < count)
-	{
-	    cout << "Enter amount in " << units[choice] << ": ";
-	    cin >> amount;
+        choice--;
+        if (choice >= 0 && choice < count)
+        {
+            cout << "Enter amount in " << units[choice] << ": ";
+            cin >> amount;
 
-	    if (amount > 0 && amount <= stock[choice])
-	    {
-		bought[choice] += amount;
-		stock[choice] -= amount;
-	    } else
-	    {
-		cout << "Invalid amount! Available: " << stock[choice] << " " << units[choice] << endl;
-	    }
-	}
-	else
-	{
-	    cout << "Invalid choice!" << endl;
-	}
+            if (amount > 0 && amount <= stock[choice])
+            {
+                bought[choice] += amount;
+                stock[choice] -= amount;
+            } else
+            {
+                cout << "Invalid amount! Available: " << stock[choice] << " " << units[choice] << endl;
+            }
+        }
+        else
+        {
+            cout << "Invalid choice!" << endl;
+        }
     }
 }
 
@@ -126,15 +125,15 @@ void Supermarket::printBill()
 
     for (i = 0; i < count; i++)
     {
-	if (bought[i] > 0)
-	{
-	    float cost = prices[i] * bought[i];
-	    cout << "| " << setw(11) << products[i]
-		 << " | " << setw(6) << bought[i]
-		 << " | " << setw(6) << prices[i]
-		 << " | " << setw(8) << cost << " |\n";
-	    total += cost;
-	}
+        if (bought[i] > 0)
+        {
+            float cost = prices[i] * bought[i];
+            cout << "| " << setw(11) << products[i]
+                 << " | " << setw(6) << bought[i]
+                 << " | " << setw(6) << prices[i]
+                 << " | " << setw(8) << cost << " |\n";
+            total += cost;
+        }
     }
     cout << "-------------------------------------------\n";
     cout << "Total Amount: " << setw(26) << total << "\n";
@@ -143,8 +142,10 @@ void Supermarket::printBill()
 
 
 int main() {
-    system("cls");
-    cout << "Welcome to City Mart SuperMarket\n";
+    // Replaced system("cls") with a clean text header
+    cout << "===============================================\n";
+    cout << "       Welcome to City Mart SuperMarket\n";
+    cout << "===============================================\n";
     cout << "Address: Shop No.103, Linking Road, Nashik-422001.\n";
     cout << "Phone: 9921237062\n\n";
 
@@ -155,6 +156,6 @@ int main() {
     shop.buyItems();
     shop.printBill();
 
-    getch();
+    // Removed getch();
     return 0;
 }
